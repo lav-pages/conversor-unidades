@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Conversor de Unidades</title>
+    <meta
+      name="description"
+      content="Convierte unidades al instante: longitud, temperatura, datos, peso y tiempo."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/css/tom-select.css"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="card">
+        <header class="header">
+          <h1>Conversor de Unidades</h1>
+          <p>Selecciona categoría, unidades y valor para convertir en tiempo real.</p>
+        </header>
+
+        <form id="converter-form" novalidate>
+          <div class="grid">
+            <div class="field">
+              <label for="category">Categoría</label>
+              <select id="category" name="category">
+                <option value="length">Longitud</option>
+                <option value="temperature">Temperatura</option>
+                <option value="data">Datos</option>
+                <option value="weight">Peso</option>
+                <option value="time">Tiempo</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label id="from-unit-label" for="from-unit">Unidad origen</label>
+              <select id="from-unit" name="from-unit"></select>
+            </div>
+
+            <div class="field">
+              <label id="to-unit-label" for="to-unit">Unidad destino</label>
+              <select id="to-unit" name="to-unit"></select>
+            </div>
+          </div>
+
+          <div class="grid value-grid">
+            <div class="field">
+              <label for="input-value">Valor</label>
+              <input
+                id="input-value"
+                name="input-value"
+                type="text"
+                inputmode="decimal"
+                placeholder="Ej. 1"
+                required
+              />
+            </div>
+
+            <div class="field action-field">
+              <button type="button" id="swap-btn" class="secondary">Invertir unidades</button>
+              <button type="button" id="copy-btn" class="secondary">Copiar resultado</button>
+            </div>
+          </div>
+        </form>
+
+        <p id="error-message" class="error" role="alert" aria-live="polite"></p>
+
+        <section class="result" aria-live="polite">
+          <article class="metric">
+            <h2>Resultado</h2>
+            <p id="result-value">0</p>
+          </article>
+          <article class="formula">
+            <h2>Conversión aplicada</h2>
+            <p id="formula-value">Ingresa un valor para convertir.</p>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/tom-select@2.3.1/dist/js/tom-select.complete.min.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
